@@ -1688,3 +1688,90 @@ and (max-width: 1024px) {
 .quote-content {
     margin: 0;
 }
+/* QUOTE SECTIONS - WHITE THEME */
+
+.quote-divider {
+    width: 100%;
+    min-height: 170px;
+    margin: 0;
+    padding: 25px 18px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.quote-content {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+
+    text-align: center;
+}
+
+.quote-content h2 {
+    color: #702B3D;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.quote-content p {
+    width: 100%;
+    margin: 12px auto;
+    color: #702B3D;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.quote-content span {
+    display: block;
+    text-align: center;
+    color: #98764E;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.quote-ornament {
+    color: #BD925C;
+    font-size: 20px;
+    text-align: center;
+}
+
+@media screen and (max-width: 767px) {
+    .quote-divider {
+        min-height: 155px;
+        padding: 22px 15px;
+    }
+
+    .quote-content {
+        width: 100%;
+        padding: 0 8px;
+        margin: 0 auto;
+    }
+
+    .quote-content h2 {
+        font-size: 21px;
+    }
+
+    .quote-content p {
+        font-size: 15px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    .quote-content span {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+}
