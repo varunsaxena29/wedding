@@ -1588,50 +1588,49 @@ and (max-width: 1024px) {
     }
 }
 
-/* ELEGANT WEDDING DIRECTIONS BUTTON */
 
-.directions-button {
+/* MOVE DIRECTIONS BUTTON BELOW THE EVENT CONTENT */
+
+.page .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Give the venue text breathing room */
+.page .content > p:last-of-type {
+    margin-bottom: 28px !important;
+}
+
+/* Directions button */
+.page .directions-button {
+    position: relative !important;
+    z-index: 10 !important;
+
     display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    align-items: center;
+    justify-content: center;
 
-    padding: 13px 27px !important;
-    margin: 22px auto !important;
+    margin: 12px auto 35px !important;
+    padding: 12px 25px !important;
 
-    background: rgba(255, 252, 244, 0.96) !important;
-    color: #682b43 !important;
+    background: #64243e !important;
+    color: #fffaf0 !important;
 
-    border: 1px solid #b99a62 !important;
-    border-radius: 5px !important;
+    border: 1px solid #c7a66a !important;
+    border-radius: 30px !important;
 
-    font-family: inherit !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    letter-spacing: 2px !important;
+    font-size: 11px !important;
+    letter-spacing: 1.5px !important;
     text-decoration: none !important;
 
-    box-shadow: 0 4px 14px rgba(74, 43, 30, 0.12) !important;
-
-    position: relative;
-    z-index: 5;
-
-    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18) !important;
 }
 
-.directions-button:hover {
-    background: #682b43 !important;
-    color: #fffaf2 !important;
-    border-color: #b99a62 !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(74, 43, 30, 0.2) !important;
-}
-
-/* MOBILE */
+/* Extra room on mobile */
 @media screen and (max-width: 600px) {
-    .directions-button {
-        padding: 11px 21px !important;
-        font-size: 11px !important;
-        letter-spacing: 1.5px !important;
-        margin: 18px auto !important;
+    .page .directions-button {
+        margin-top: 20px !important;
+        margin-bottom: 45px !important;
     }
 }
