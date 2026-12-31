@@ -1775,3 +1775,32 @@ and (max-width: 1024px) {
         letter-spacing: 1.5px;
     }
 }
+/* FORCE QUOTE BACKGROUND TO PURE WHITE */
+
+section.quote-divider {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    opacity: 1 !important;
+
+    width: 100%;
+    margin: 0;
+    padding: 25px 15px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+section.quote-divider::before,
+section.quote-divider::after {
+    display: none !important;
+    background: none !important;
+}
+
+.quote-content {
+    background: transparent !important;
+    text-align: center !important;
+}
