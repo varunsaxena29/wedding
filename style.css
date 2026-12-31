@@ -1669,8 +1669,22 @@ and (max-width: 1024px) {
     flex-direction: column;
     align-items: center;
 }
-
 .page .directions-button {
     margin-top: auto;
     margin-bottom: 20px;
+}
+.quote-divider {
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    min-height: 170px;
+    padding: 20px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F7DCE5;
+}
+
+.quote-content {
+    margin: 0;
 }
