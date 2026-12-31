@@ -590,7 +590,7 @@ body {
     display: inline-block;
 
     padding: 12px 25px;
-    margin-top: 18px;
+    margin-top: auto;
 
     color: #fff8ef;
     background: #682440;
@@ -1633,4 +1633,15 @@ and (max-width: 1024px) {
         margin-top: 20px !important;
         margin-bottom: 45px !important;
     }
+}
+.page .content {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page .directions-button {
+    margin-top: auto;
+    margin-bottom: 20px;
 }
