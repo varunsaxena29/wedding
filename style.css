@@ -334,27 +334,27 @@ body {
 ===================================================== */
 
 .main-invitation {
-    background-image: url("Images/main-invitation.png");
+    background-image: url("main-invitation.png");
     background-position: center center;
 }
 
 .haldi {
-    background-image: url("Images/haldi.png");
+    background-image: url("haldi.png");
     background-position: center center;
 }
 
 .mehendi {
-    background-image: url("Images/shiva-parvati-hands.png");
+    background-image: url("shiva-parvati-hands.png");
     background-position: center center;
 }
 
 .sangeet {
-    background-image: url("Images/shiva-parvati-reflection.png");
+    background-image: url("shiva-parvati-reflection.png");
     background-position: center center;
 }
 
 .wedding {
-    background-image: url("Images/wedding-pheras.png");
+    background-image: url("wedding-pheras.png");
     background-position: center center;
 }
 
