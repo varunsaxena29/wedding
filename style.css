@@ -1836,20 +1836,38 @@ section.quote-divider * {
         background-image: none !important;
     }
 }
-/* REDUCE SPACE AROUND VIEW LOCATION ON MOBILE */
+/* MOBILE EVENT PAGE FIX */
 
 @media screen and (max-width: 767px) {
 
     .page:not(.main-invitation) {
-        padding-bottom: 12px !important;
+        height: auto !important;
+        min-height: 100svh !important;
+        overflow: visible !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+
+        padding: 0 12px 15px !important;
+        box-sizing: border-box;
     }
 
     .page:not(.main-invitation) .content {
-        margin-bottom: 0 !important;
+        width: 100% !important;
+        margin: 18px auto 8px !important;
+        padding: 10px 8px !important;
+        flex: 0 0 auto !important;
     }
 
     .page:not(.main-invitation) .directions-button {
-        margin: 5px auto 10px !important;
+        display: inline-flex !important;
+        position: relative !important;
+
+        margin: 8px auto 5px !important;
         padding: 11px 25px !important;
+
+        flex: 0 0 auto !important;
+        z-index: 10;
     }
 }
