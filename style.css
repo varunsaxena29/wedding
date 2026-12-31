@@ -1915,3 +1915,62 @@ section.quote-divider * {
         padding: 12px 25px !important;
     }
 }
+/* FINAL MOBILE FIX: EVENT PAGES AND LOCATION BUTTONS */
+
+@media screen and (max-width: 767px) {
+
+    html,
+    body.invitation-body {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .page:not(.main-invitation) {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+
+        padding: 0 10px 20px !important;
+        gap: 0 !important;
+    }
+
+    .page:not(.main-invitation) .content {
+        position: relative !important;
+        flex: 0 0 auto !important;
+
+        width: 96% !important;
+        margin: 12px auto 0 !important;
+        padding: 8px !important;
+    }
+
+    .page:not(.main-invitation) .content p:last-child {
+        margin-bottom: 8px !important;
+    }
+
+    .page:not(.main-invitation) .directions-button {
+        position: relative !important;
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+
+        margin: 5px auto 0 !important;
+        padding: 12px 25px !important;
+    }
+
+    .page.wedding {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        padding-bottom: 35px !important;
+    }
+
+    .page.wedding .directions-button {
+        margin-bottom: 10px !important;
+    }
+}
