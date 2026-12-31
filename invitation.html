@@ -287,6 +287,32 @@
         </a>
 
     </section>
+<!-- CONTINUOUS FALLING ROSE PETALS -->
+<div class="petal-container" id="petalContainer" aria-hidden="true"></div>
 
+<script>
+    const petalContainer = document.getElementById("petalContainer");
+
+    for (let i = 0; i < 22; i++) {
+        const petal = document.createElement("span");
+
+        petal.className = "rose-petal";
+
+        const size = 8 + Math.random() * 9;
+        const duration = 12 + Math.random() * 14;
+        const delay = Math.random() * -25;
+        const horizontalPosition = Math.random() * 100;
+        const drift = -80 + Math.random() * 160;
+
+        petal.style.width = size + "px";
+        petal.style.height = size * 1.5 + "px";
+        petal.style.left = horizontalPosition + "vw";
+        petal.style.animationDuration = duration + "s";
+        petal.style.animationDelay = delay + "s";
+        petal.style.setProperty("--drift", drift + "px");
+
+        petalContainer.appendChild(petal);
+    }
+</script>
 </body>
 </html>
