@@ -22,7 +22,7 @@
         ♫ Play Music
     </button>
 
-    <main class="opening-page">
+    <main class="opening-page" id="openingPage">
 
         <div class="petal-layer"></div>
         <div class="golden-particles"></div>
@@ -36,15 +36,14 @@
 
             <div class="card-ornament">✧ ❀ ✧</div>
 
-           
-<button class="open-button" id="openButton" onclick="openInvitation()">
-    <span class="button-top-decoration">✧ ❀ ✧</span>
-    <span class="button-small">YOU ARE CORDIALLY INVITED TO</span>
-    <span class="button-main">Open Invitation</span>
-    <span class="button-divider"></span>
-    <span class="button-bottom">✦ TAP TO EXPERIENCE OUR CELEBRATION ✦</span>
-</button>
-
+            <button class="open-button" id="openButton"
+                    onclick="openInvitation()">
+                <span class="button-top-decoration">✧ ❀ ✧</span>
+                <span class="button-small">YOU ARE CORDIALLY INVITED TO</span>
+                <span class="button-main">Open Invitation</span>
+                <span class="button-divider"></span>
+                <span class="button-bottom">✦ TAP TO EXPERIENCE OUR CELEBRATION ✦</span>
+            </button>
 
             <div class="card-ornament bottom-ornament">❀</div>
 
@@ -54,65 +53,99 @@
 
     </main>
 
+    <!-- INVITATION PAGE -->
+    <iframe
+        id="invitationFrame"
+        src="invitation.html"
+        title="Wedding Invitation"
+        style="display:none; width:100%; height:100vh; min-height:100vh; border:0;">
+    </iframe>
+
+
     <script>
-       
-const openingMusic = document.getElementById("weddingMusic");
 
-function updateMusicButton() {
-    const buttonText = openingMusic.paused
-        ? "♫ Play Music"
-        : "♫ Pause Music";
+        const openingMusic = document.getElementById("weddingMusic");
 
-    // Update the opening-page button
-    document.querySelectorAll(".music-button").forEach(button => {
-        button.textContent = buttonText;
-    });
+        // UPDATE BOTH MUSIC BUTTONS
+        function updateMusicButton() {
 
-    // Update the invitation-page button inside the iframe
-    const frame = document.getElementById("invitationFrame");
+            const buttonText = openingMusic.paused
+                ? "♫ Play Music"
+                : "♫ Pause Music";
 
-    if (frame && frame.contentDocument) {
-        const frameButton =
-            frame.contentDocument.getElementById("musicButton");
-
-        if (frameButton) {
-            frameButton.textContent = buttonText;
-        }
-    }
-}
-
-function toggleMusic() {
-    if (openingMusic.paused) {
-        openingMusic.play()
-            .then(updateMusicButton)
-            .catch(error => {
-                console.error("Music playback error:", error);
-                alert("Music could not play. Check your wedding-song.mp3 file.");
+            // Opening page button
+            document.querySelectorAll(".music-button").forEach(button => {
+                button.textContent = buttonText;
             });
-    } else {
-        openingMusic.pause();
-        updateMusicButton();
-    }
-}
 
-openingMusic.addEventListener("play", updateMusicButton);
-openingMusic.addEventListener("pause", updateMusicButton);
+            // Invitation page button
+            const frame = document.getElementById("invitationFrame");
 
-function openInvitation() {
-    const card = document.getElementById("openingCard");
-    const flash = document.getElementById("openingFlash");
+            if (frame && frame.contentDocument) {
 
-    card.classList.add("card-opening");
+                const frameButton =
+                    frame.contentDocument.getElementById("musicButton");
 
-    if (flash) {
-        flash.classList.add("flash-active");
-    }
+                if (frameButton) {
+                    frameButton.textContent = buttonText;
+                }
+            }
+        }
 
-    setTimeout(function () {
-        window.location.href =
-            "invitation.html?music=playing";
-    }, 1600);
-}
+
+        // PLAY / PAUSE MUSIC
+        function toggleMusic() {
+
+            if (openingMusic.paused) {
+
+                openingMusic.play()
+                    .then(updateMusicButton)
+                    .catch(error => {
+                        console.error("Music playback error:", error);
+                        alert("Music could not play. Check your wedding-song.mp3 file and folder.");
+                    });
+
+            } else {
+
+                openingMusic.pause();
+                updateMusicButton();
+
+            }
+        }
+
+
+        openingMusic.addEventListener("play", updateMusicButton);
+        openingMusic.addEventListener("pause", updateMusicButton);
+
+
+        // OPEN INVITATION WITHOUT STOPPING MUSIC
+        function openInvitation() {
+
+            const card = document.getElementById("openingCard");
+            const flash = document.getElementById("openingFlash");
+
+            card.classList.add("card-opening");
+
+            if (flash) {
+                flash.classList.add("flash-active");
+            }
+
+            setTimeout(function () {
+
+                document.getElementById("openingPage").style.display = "none";
+
+                const frame = document.getElementById("invitationFrame");
+
+                frame.style.display = "block";
+
+                document.body.classList.remove("opening-body");
+                document.body.classList.add("invitation-body");
+
+                updateMusicButton();
+
+            }, 1600);
+        }
+
     </script>
 
 </body>
