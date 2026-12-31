@@ -1804,3 +1804,35 @@ section.quote-divider::after {
     background: transparent !important;
     text-align: center !important;
 }
+/* PURE WHITE QUOTE SECTIONS ON ALL DEVICES */
+
+html,
+body {
+    color-scheme: light;
+}
+
+section.quote-divider {
+    background: #FFFFFF !important;
+    background-color: rgb(255, 255, 255) !important;
+    background-image: none !important;
+
+    -webkit-filter: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+
+    color-scheme: light;
+    forced-color-adjust: none;
+}
+
+section.quote-divider,
+section.quote-divider * {
+    -webkit-text-size-adjust: 100%;
+}
+
+@media screen and (max-width: 767px) {
+    section.quote-divider {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+    }
+}
