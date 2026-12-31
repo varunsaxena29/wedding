@@ -1457,3 +1457,29 @@ and (max-width: 1024px) {
         bottom: 15px;
     }
 }
+/* FIX MOBILE MUSIC BUTTON */
+@media screen and (max-width: 600px) {
+    .music-button {
+        position: fixed !important;
+        right: 12px !important;
+        bottom: 15px !important;
+        left: auto !important;
+        top: auto !important;
+
+        width: auto !important;
+        min-width: unset !important;
+        max-width: fit-content !important;
+        height: auto !important;
+
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+
+        padding: 10px 16px !important;
+        white-space: nowrap !important;
+
+        font-size: 13px !important;
+        border-radius: 30px !important;
+        z-index: 9999 !important;
+    }
+}
