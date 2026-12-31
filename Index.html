@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaishnavi & Prashuk | Wedding Invitation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="opening-body">
+
+    <!-- WEDDING MUSIC -->
+    <audio id="weddingMusic" loop preload="auto">
+        <source src="Music/wedding-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC BUTTON -->
+    <button class="music-button opening-music-button"
+            id="musicButton"
+            onclick="toggleMusic()">
+        ♫ Play Music
+    </button>
+
+    <main class="opening-page">
+
+        <div class="petal-layer"></div>
+        <div class="golden-particles"></div>
+
+        <div class="opening-card" id="openingCard">
+
+            <div class="card-corner top-left"></div>
+            <div class="card-corner top-right"></div>
+            <div class="card-corner bottom-left"></div>
+            <div class="card-corner bottom-right"></div>
+
+            <div class="card-ornament">✧ ❀ ✧</div>
+
+           
+<button class="open-button" id="openButton" onclick="openInvitation()">
+    <span class="button-top-decoration">✧ ❀ ✧</span>
+    <span class="button-small">YOU ARE CORDIALLY INVITED TO</span>
+    <span class="button-main">Open Invitation</span>
+    <span class="button-divider"></span>
+    <span class="button-bottom">✦ TAP TO EXPERIENCE OUR CELEBRATION ✦</span>
+</button>
+
+
+            <div class="card-ornament bottom-ornament">❀</div>
+
+        </div>
+
+        <div class="opening-flash" id="openingFlash"></div>
+
+    </main>
+
+    <script>
+        const openingMusic = document.getElementById("weddingMusic");
+        const musicButton = document.getElementById("musicButton");
+
+        function updateMusicButton() {
+            musicButton.textContent = openingMusic.paused
+                ? "♫ Play Music"
+                : "♫ Pause Music";
+        }
+
+        function toggleMusic() {
+            if (openingMusic.paused) {
+                openingMusic.play()
+                    .then(updateMusicButton)
+                    .catch(error => {
+                        console.error("Music playback error:", error);
+                        alert("Music could not play. Check your MP3 file and folder name.");
+                    });
+            } else {
+                openingMusic.pause();
+                updateMusicButton();
+            }
+        }
+function openInvitation() {
+    const card = document.getElementById("openingCard");
+    const flash = document.getElementById("openingFlash");
+
+    if (!card) {
+        console.error("Opening card not found. Check openingCard ID.");
+        return;
+    }
+
+    card.classList.add("card-opening");
+
+    if (flash) {
+        flash.classList.add("flash-active");
+    }
+
+    setTimeout(function () {
+        window.location.href = "invitation.html";
+    }, 1600);
+}
+    </script>
+
+</body>
+</html>
