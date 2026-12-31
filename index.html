@@ -55,28 +55,49 @@
     </main>
 
     <script>
-        const openingMusic = document.getElementById("weddingMusic");
-        const musicButton = document.getElementById("musicButton");
+       
+const openingMusic = document.getElementById("weddingMusic");
 
-        function updateMusicButton() {
-            musicButton.textContent = openingMusic.paused
-                ? "♫ Play Music"
-                : "♫ Pause Music";
-        }
+function updateMusicButton() {
+    const buttonText = openingMusic.paused
+        ? "♫ Play Music"
+        : "♫ Pause Music";
 
-        function toggleMusic() {
-            if (openingMusic.paused) {
-                openingMusic.play()
-                    .then(updateMusicButton)
-                    .catch(error => {
-                        console.error("Music playback error:", error);
-                        alert("Music could not play. Check your MP3 file and folder name.");
-                    });
-            } else {
-                openingMusic.pause();
-                updateMusicButton();
-            }
+    // Update the opening-page button
+    document.querySelectorAll(".music-button").forEach(button => {
+        button.textContent = buttonText;
+    });
+
+    // Update the invitation-page button inside the iframe
+    const frame = document.getElementById("invitationFrame");
+
+    if (frame && frame.contentDocument) {
+        const frameButton =
+            frame.contentDocument.getElementById("musicButton");
+
+        if (frameButton) {
+            frameButton.textContent = buttonText;
         }
+    }
+}
+
+function toggleMusic() {
+    if (openingMusic.paused) {
+        openingMusic.play()
+            .then(updateMusicButton)
+            .catch(error => {
+                console.error("Music playback error:", error);
+                alert("Music could not play. Check your wedding-song.mp3 file.");
+            });
+    } else {
+        openingMusic.pause();
+        updateMusicButton();
+    }
+}
+
+openingMusic.addEventListener("play", updateMusicButton);
+openingMusic.addEventListener("pause", updateMusicButton);
+
 function openInvitation() {
     const card = document.getElementById("openingCard");
     const flash = document.getElementById("openingFlash");
