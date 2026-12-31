@@ -587,23 +587,25 @@ body {
 ===================================================== */
 
 /* Premium wedding directions button */
-.directions-button {
-    display: inline-flex;
+.directions-button,
+.page a.directions-button {
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
 
-    padding: 14px 30px;
-    margin: auto auto 25px;
+    padding: 15px 34px !important;
+    margin: auto auto 25px !important;
 
-    color: #702b3d;
-    background: linear-gradient(135deg, #fffdf7, #f3e6d1);
+    color: #702b3d !important;
+    background: linear-gradient(135deg, #fffdf7, #f3e6d1) !important;
 
-    border: 1px solid #c5a46d;
-    border-radius: 50px;
+    border: 1px solid #c5a46d !important;
+    border-radius: 50px !important;
 
-    text-decoration: none;
+    text-decoration: none !important;
     font-family: Georgia, serif;
     font-size: 13px;
+    font-weight: 600;
     letter-spacing: 1.5px;
 
     box-shadow: 0 5px 18px rgba(70, 35, 35, 0.15);
@@ -611,8 +613,8 @@ body {
 }
 
 .directions-button:hover {
-    background: #702b3d;
-    color: #fffaf0;
+    background: #702b3d !important;
+    color: #fffaf0 !important;
     transform: translateY(-3px);
 }
 /* =====================================================
