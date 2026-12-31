@@ -1974,3 +1974,13 @@ section.quote-divider * {
         margin-bottom: 10px !important;
     }
 }
+@media screen and (max-width: 767px) {
+
+    .page:not(.main-invitation) .directions-button {
+        position: relative !important;
+        margin-top: -65px !important;
+        margin-bottom: 0 !important;
+        z-index: 10;
+    }
+
+}
