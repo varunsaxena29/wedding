@@ -1836,3 +1836,20 @@ section.quote-divider * {
         background-image: none !important;
     }
 }
+/* REDUCE SPACE AROUND VIEW LOCATION ON MOBILE */
+
+@media screen and (max-width: 767px) {
+
+    .page:not(.main-invitation) {
+        padding-bottom: 12px !important;
+    }
+
+    .page:not(.main-invitation) .content {
+        margin-bottom: 0 !important;
+    }
+
+    .page:not(.main-invitation) .directions-button {
+        margin: 5px auto 10px !important;
+        padding: 11px 25px !important;
+    }
+}
