@@ -272,6 +272,32 @@
             }
         }
     </script>
+<script>
+const weddingMusic = document.getElementById("weddingMusic");
+const musicButton = document.getElementById("musicButton");
 
+function updateMusicButton() {
+    musicButton.textContent = weddingMusic.paused
+        ? "♫ Play Music"
+        : "♫ Pause Music";
+}
+
+function toggleMusic() {
+    if (weddingMusic.paused) {
+        weddingMusic.play()
+            .then(updateMusicButton)
+            .catch(error => console.log(error));
+    } else {
+        weddingMusic.pause();
+        updateMusicButton();
+    }
+}
+
+if (new URLSearchParams(window.location.search).get("music") === "playing") {
+    weddingMusic.play()
+        .then(updateMusicButton)
+        .catch(() => updateMusicButton());
+}
+</script>
 </body>
 </html>
