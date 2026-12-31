@@ -1483,3 +1483,39 @@ and (max-width: 1024px) {
         z-index: 9999 !important;
     }
 }
+/* OPENING CARD - REVEAL BACKGROUND ARTWORK */
+
+.opening-card {
+    background: rgba(255, 252, 244, 0.18) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    box-shadow: none !important;
+}
+
+/* Remove solid inner backgrounds */
+.opening-card::before,
+.opening-card::after {
+    background: transparent !important;
+}
+
+/* Keep invitation button elegant and transparent */
+.open-button {
+    background: rgba(255, 255, 255, 0.20) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+/* Mobile opening card */
+@media (max-width: 600px) {
+    .opening-card {
+        width: 88%;
+        max-width: 380px;
+        background: rgba(255, 252, 244, 0.12) !important;
+        padding: 20px 12px;
+    }
+
+    .open-button {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.16) !important;
+    }
+}
