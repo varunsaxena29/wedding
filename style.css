@@ -1879,3 +1879,39 @@ section.quote-divider * {
         padding: 0 !important;
     }
 }
+/* KEEP LOCATION BUTTON CLOSE TO EVENT DETAILS */
+
+@media screen and (max-width: 767px) {
+
+    .page:not(.main-invitation) {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+
+        padding: 0 10px 25px !important;
+        gap: 0 !important;
+    }
+
+    .page:not(.main-invitation) .content {
+        flex: none !important;
+        width: 96% !important;
+
+        margin: 15px auto 0 !important;
+        padding: 10px 8px 0 !important;
+    }
+
+    .page:not(.main-invitation) .directions-button {
+        position: static !important;
+        display: inline-flex !important;
+
+        flex: none !important;
+        margin: 15px auto 0 !important;
+
+        padding: 12px 25px !important;
+    }
+}
