@@ -111,33 +111,25 @@ function toggleMusic() {
    OPEN INVITATION — OPEN IN NEW TAB
 ===================================================== */
 
+
 function openInvitation() {
+    const card = document.getElementById("openingCard");
+    const flash = document.getElementById("openingFlash");
 
-    const newTab = window.open("invitation.html", "_blank");
+    card.classList.add("card-opening");
 
-    if (!newTab) {
-        alert("Please allow pop-ups to open the wedding invitation.");
-        return;
+    if (flash) {
+        flash.classList.add("flash-active");
     }
 
-    // Opening page animation
-    const openingCard = document.getElementById("openingCard");
-    const openingFlash = document.getElementById("openingFlash");
-    const openingPage = document.querySelector(".opening-page");
+    setTimeout(function () {
+        document.getElementById("openingPage").style.display = "none";
+        document.getElementById("invitationFrame").style.display = "block";
 
-    if (openingCard) {
-        openingCard.classList.add("card-opening");
-    }
-
-    if (openingFlash) {
-        openingFlash.classList.add("flash-active");
-    }
-
-    if (openingPage) {
-        openingPage.classList.add("page-opening");
-    }
+        document.body.classList.remove("opening-body");
+        document.body.classList.add("invitation-body");
+    }, 1600);
 }
-
 
 /* =====================================================
    GOOGLE MAPS DIRECTIONS
