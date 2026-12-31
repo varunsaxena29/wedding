@@ -10,12 +10,9 @@
 
 <body class="invitation-body">
 
-    <!-- WEDDING MUSIC -->
-    <audio id="weddingMusic" loop preload="auto">
-        <source src="wedding-song.mp3" type="audio/mpeg">
-    </audio>
-
-    <button class="music-button" id="musicButton" onclick="toggleMusic()">
+    <!-- MUSIC BUTTON: CONTROLS MUSIC FROM INDEX.HTML -->
+    <button class="music-button" id="musicButton"
+            onclick="parent.toggleMusic()">
         ♫ Play Music
     </button>
 
@@ -250,54 +247,5 @@
         </div>
     </section>
 
-
-    <!-- MUSIC CONTROL -->
-
-    <script>
-        const weddingMusic = document.getElementById("weddingMusic");
-        const musicButton = document.getElementById("musicButton");
-
-        function toggleMusic() {
-            if (weddingMusic.paused) {
-                weddingMusic.play()
-                    .then(() => {
-                        musicButton.textContent = "♫ Pause Music";
-                    })
-                    .catch(() => {
-                        alert("Please check your wedding-song.mp3 file.");
-                    });
-            } else {
-                weddingMusic.pause();
-                musicButton.textContent = "♫ Play Music";
-            }
-        }
-    </script>
-<script>
-const weddingMusic = document.getElementById("weddingMusic");
-const musicButton = document.getElementById("musicButton");
-
-function updateMusicButton() {
-    musicButton.textContent = weddingMusic.paused
-        ? "♫ Play Music"
-        : "♫ Pause Music";
-}
-
-function toggleMusic() {
-    if (weddingMusic.paused) {
-        weddingMusic.play()
-            .then(updateMusicButton)
-            .catch(error => console.log(error));
-    } else {
-        weddingMusic.pause();
-        updateMusicButton();
-    }
-}
-
-if (new URLSearchParams(window.location.search).get("music") === "playing") {
-    weddingMusic.play()
-        .then(updateMusicButton)
-        .catch(() => updateMusicButton());
-}
-</script>
 </body>
 </html>
