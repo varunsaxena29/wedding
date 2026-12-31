@@ -1519,3 +1519,34 @@ and (max-width: 1024px) {
         background: rgba(255, 255, 255, 0.16) !important;
     }
 }
+
+/* MUSIC BUTTON ON OPENING AND INVITATION PAGES */
+
+.music-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: unset;
+    max-width: fit-content;
+    height: auto;
+    padding: 11px 18px;
+    border-radius: 30px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* MOBILE MUSIC BUTTON */
+
+@media screen and (max-width: 600px) {
+    .music-button {
+        right: 12px;
+        bottom: 15px;
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+}
