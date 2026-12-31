@@ -81,11 +81,6 @@ function openInvitation() {
     const card = document.getElementById("openingCard");
     const flash = document.getElementById("openingFlash");
 
-    if (!card) {
-        console.error("Opening card not found. Check openingCard ID.");
-        return;
-    }
-
     card.classList.add("card-opening");
 
     if (flash) {
@@ -93,7 +88,8 @@ function openInvitation() {
     }
 
     setTimeout(function () {
-        window.location.href = "invitation.html";
+        window.location.href =
+            "invitation.html?music=playing";
     }, 1600);
 }
     </script>
