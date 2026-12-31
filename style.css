@@ -1984,3 +1984,72 @@ section.quote-divider * {
     }
 
 }
+/* =================================
+   CONTINUOUS FALLING ROSE PETALS
+================================= */
+
+.petal-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.rose-petal {
+    position: absolute;
+    top: -30px;
+
+    background: linear-gradient(
+        135deg,
+        #f8b7c5 0%,
+        #e88da5 55%,
+        #c95b79 100%
+    );
+
+    border-radius: 85% 10% 85% 10%;
+
+    opacity: 0;
+    filter: drop-shadow(0 1px 2px rgba(120, 30, 50, 0.15));
+
+    animation: rosePetalFall linear infinite;
+}
+
+@keyframes rosePetalFall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translate3d(var(--drift), 50vh, 0) rotate(180deg);
+        opacity: 0.7;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translate3d(
+            calc(var(--drift) * -0.5),
+            110vh,
+            0
+        ) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .rose-petal {
+        animation: none;
+        display: none;
+    }
+}
